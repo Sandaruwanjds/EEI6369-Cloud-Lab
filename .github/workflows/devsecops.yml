@@ -43,3 +43,14 @@ jobs:
           docker build -t eei6369-lab-app:${{ github.sha }} .
           docker image ls eei6369-lab-app
 
+
+      - name: Trivy Docker Image Security Scan
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: 'eei6369-lab-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: 'os,library'
+          severity: 'CRITICAL'
+
