@@ -37,3 +37,9 @@ jobs:
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.qualitygate.wait=true
           -Dsonar.qualitygate.timeout=300
+
+      - name: Build Docker Image with Commit SHA
+        run: |
+          docker build -t eei6369-lab-app:${{ github.sha }} .
+          docker image ls eei6369-lab-app
+
