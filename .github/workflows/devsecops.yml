@@ -18,20 +18,24 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_DB: labdb
-          POSTGRES_USER: testuser
-          POSTGRES_PASSWORD: testpassword
+          POSTGRES_USER: labuser
+          POSTGRES_PASSWORD: ci_test_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U labuser -d labdb"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
 
     env:
       DB_URL: jdbc:postgresql://localhost:5432/labdb
-      DB_USERNAME: testuser
-      DB_PASSWORD: testpassword
+      DB_USERNAME: labuser
+      DB_PASSWORD: ci_test_password
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/labdb
+      SPRING_DATASOURCE_USERNAME: labuser
+      SPRING_DATASOURCE_PASSWORD: ci_test_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
 
     steps:
       - name: Checkout source code
