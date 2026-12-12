@@ -45,7 +45,7 @@ jobs:
 
 
       - name: Trivy Docker Image Security Scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.33.1
         with:
           image-ref: 'eei6369-lab-app:${{ github.sha }}'
           format: 'table'
@@ -53,4 +53,5 @@ jobs:
           ignore-unfixed: false
           vuln-type: 'os,library'
           severity: 'CRITICAL'
+
 
