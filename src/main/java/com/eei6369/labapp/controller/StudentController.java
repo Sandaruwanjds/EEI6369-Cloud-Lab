@@ -1,5 +1,6 @@
 package com.eei6369.labapp.controller;
 
+import com.eei6369.labapp.dto.StudentRequest;
 import com.eei6369.labapp.model.Student;
 import com.eei6369.labapp.repository.StudentRepository;
 import org.springframework.web.bind.annotation.*;
@@ -29,18 +30,20 @@ public class StudentController {
     }
 
     @PostMapping
-    public Student createStudent(@RequestBody Student student) {
-        student.setId(null);
+    public Student createStudent(@RequestBody StudentRequest request) {
+        Student student = new Student();
+        student.setName(request.getName());
+        student.setCourse(request.getCourse());
         return repository.save(student);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable Long id,
-            @RequestBody Student student) {
+            @RequestBody StudentRequest request) {
         return repository.findById(id).map(existing -> {
-            existing.setName(student.getName());
-            existing.setCourse(student.getCourse());
+            existing.setName(request.getName());
+            existing.setCourse(request.getCourse());
             return ResponseEntity.ok(repository.save(existing));
         }).orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -54,3 +57,4 @@ public class StudentController {
         return ResponseEntity.noContent().build();
     }
 }
+
